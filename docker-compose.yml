@@ -1,0 +1,23 @@
+# Use root/example as user/password credentials
+
+services:
+  db:
+    image: mysql
+    restart: always
+    environment:
+    # (this is just an example, not intended to be a production configuration)
+
+      # So you don't have to use root, but you can if you like
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+      # Password for root access
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: flowable_spring_boot
+    ports:
+      # <Port exposed> : <MySQL Port running inside container>
+      - '3306:3306'
+    expose:
+      # Opens port 3306 on the container
+      - '3306'
+
+#mysql --user=root --password=password
