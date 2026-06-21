@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: flowableDemoExternalTaskWorker
+server:
+  port: 8081
+flowable:
+    external.worker:
+        rest:
+            base-url: http://localhost:8080
+            authentication:
+              basic:
+                password: test
+                username: admin
+        number-of-retries: 3 #default is 5
+
