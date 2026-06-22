@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-FlowableDemoApplication<flowableDemo>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.hippo.km.FlowableDemoApplication",
+            "projectName": "flowableDemo",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-FlowableDemoExternalTaskWorkerApplication<flowableDemoExternalTaskWorker>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.hippo.km.FlowableDemoExternalTaskWorkerApplication",
+            "projectName": "flowableDemoExternalTaskWorker",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

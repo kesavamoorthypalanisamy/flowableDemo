@@ -1,0 +1,561 @@
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:flowable="http://flowable.org/dmn" xmlns:design="http://flowable.org/design" id="definition_evaluateEligibility" name="Evaluate eligibility" namespace="http://www.flowable.org/dmn">
+  <decision id="evaluateEligibility" name="Evaluate eligibility">
+    <decisionTable id="decisionTable_evaluateEligibility" hitPolicy="FIRST">
+      <input label="Disease">
+        <inputExpression id="inputExpression_disease" typeRef="string">
+          <text>disease</text>
+        </inputExpression>
+      </input>
+      <input label="Age">
+        <inputExpression id="inputExpression_age" typeRef="number">
+          <text>age</text>
+        </inputExpression>
+      </input>
+      <input label="Stage of Disease">
+        <inputExpression id="inputExpression_stage" typeRef="string">
+          <text>stage</text>
+        </inputExpression>
+      </input>
+      <input label="Diagnose Confirmation">
+        <inputExpression id="inputExpression_diagnoseConfirmation" typeRef="boolean">
+          <text>diagnoseConfirmation</text>
+        </inputExpression>
+      </input>
+      <input label="Daily Activity Level">
+        <inputExpression id="inputExpression_activityLevel" typeRef="string">
+          <text>activityLevel</text>
+        </inputExpression>
+      </input>
+      <input label="Other Medical Conditions">
+        <inputExpression id="inputExpression_comorbidities" typeRef="string">
+          <text>comorbidities</text>
+        </inputExpression>
+      </input>
+      <input label="Medication Past 6m">
+        <inputExpression id="inputExpression_medicationsPast6m" typeRef="string">
+          <text>medicationsPast6m</text>
+        </inputExpression>
+      </input>
+      <input label="Biomarkers">
+        <inputExpression id="inputExpression_biomarkers" typeRef="string">
+          <text>biomarkers</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_eligibility" label="Eligibility Outcome" name="eligibility" typeRef="string"></output>
+      <output id="outputExpression_reason" label="Reasoning / Notes" name="reason" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_disease_1">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_1">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_1">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_1">
+          <text><![CDATA[== false]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_1">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_1">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_1">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_1">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_1">
+          <text><![CDATA["Needs Review"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_1">
+          <text><![CDATA["Diagnosis is unconfirmed. Requires clinical confirmation before screening."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_2">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_2">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_2">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_2">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_2">
+          <text><![CDATA[${activityLevel != "ECOG 0" && activityLevel != "ECOG 1"}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_2">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_2">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_2">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_2">
+          <text><![CDATA["Not Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_2">
+          <text><![CDATA["Performance status indicates activity level is too low for safe trial participation."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_3">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_3">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_3">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_3">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_3">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_3">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_3">
+          <text><![CDATA[== "Investigational Drugs"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_3">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_3">
+          <text><![CDATA["Not Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_3">
+          <text><![CDATA["Excluded due to active participation in another investigational trial within the last 6 months."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_4">
+          <text><![CDATA[== "Alzheimers Disease"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_4">
+          <text><![CDATA[${age < 55 || age > 85}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_4">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_4">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_4">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_4">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_4">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_4">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_4">
+          <text><![CDATA["Not Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_4">
+          <text><![CDATA["Patient age is outside the protocol-specified range (55-85) for the Alzheimer's trial."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_5">
+          <text><![CDATA[== "Alzheimers Disease"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_5">
+          <text><![CDATA[${age >= 55 && age <= 85}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_5">
+          <text><![CDATA[${stage != "Severe"}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_5">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_5">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_5">
+          <text><![CDATA[== "None"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_5">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_5">
+          <text><![CDATA[== "Amyloid-beta Positive"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_5">
+          <text><![CDATA["Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_5">
+          <text><![CDATA["Meets age, mild/moderate stage, and amyloid-beta positive biomarker inclusion criteria."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_6">
+          <text><![CDATA[== "Alzheimers Disease"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_6">
+          <text><![CDATA[${age >= 55 && age <= 85}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_6">
+          <text><![CDATA[${stage != "Severe"}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_6">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_6">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_6">
+          <text><![CDATA[== "None"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_6">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_6">
+          <text><![CDATA[${biomarkers != "Amyloid-beta Positive"}]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_6">
+          <text><![CDATA["Needs Review"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_6">
+          <text><![CDATA["Inclusion requires positive Amyloid-beta biomarkers; confirm if testing is pending."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_7">
+          <text><![CDATA[== "Bipolar Disorder"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_7">
+          <text><![CDATA[${age < 18 || age > 65}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_7">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_7">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_7">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_7">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_7">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_7">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_7">
+          <text><![CDATA["Not Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_7">
+          <text><![CDATA["Patient is outside the protocol-specified age range (18-65) for Bipolar trial."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_8">
+          <text><![CDATA[== "Bipolar Disorder"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_8">
+          <text><![CDATA[${age >= 18 && age <= 65}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_8">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_8">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_8">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_8">
+          <text><![CDATA[== "Substance Abuse"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_8">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_8">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_8">
+          <text><![CDATA["Not Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_8">
+          <text><![CDATA["Active substance abuse is an exclusion criterion due to safety and compliance concerns."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_9">
+          <text><![CDATA[== "Bipolar Disorder"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_9">
+          <text><![CDATA[${age >= 18 && age <= 65}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_9">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_9">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_9">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_9">
+          <text><![CDATA[${comorbidities != "Substance Abuse"}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_9">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_9">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_9">
+          <text><![CDATA["Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_9">
+          <text><![CDATA["Meets inclusion: adult age range, confirmed diagnosis, and no active substance abuse."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_10">
+          <text><![CDATA[== "Breast Cancer"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_10">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_10">
+          <text><![CDATA[${stage != "Stage I"}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_10">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_10">
+          <text><![CDATA[${activityLevel == "ECOG 0" || activityLevel == "ECOG 1"}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_10">
+          <text><![CDATA[== "Heart Failure"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_10">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_10">
+          <text><![CDATA[== "HER2 Positive"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_10">
+          <text><![CDATA["Not Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_10">
+          <text><![CDATA["Excluded: HER2-targeted therapies carry cardiotoxicity risks and are contraindicated in heart failure."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_11">
+          <text><![CDATA[== "Breast Cancer"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_11">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_11">
+          <text><![CDATA[${stage != "Stage I"}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_11">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_11">
+          <text><![CDATA[${activityLevel == "ECOG 0" || activityLevel == "ECOG 1"}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_11">
+          <text><![CDATA[${comorbidities != "Heart Failure"}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_11">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_11">
+          <text><![CDATA[== "HER2 Positive"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_11">
+          <text><![CDATA["Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_11">
+          <text><![CDATA["Eligible for targeted HER2+ breast cancer therapeutic trial."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_12">
+          <text><![CDATA[== "Colorectal Cancer"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_12">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_12">
+          <text><![CDATA["Stage IV"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_12">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_12">
+          <text><![CDATA[${activityLevel == "ECOG 0" || activityLevel == "ECOG 1"}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_12">
+          <text><![CDATA[== "None"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_12">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_12">
+          <text><![CDATA[== "MSI-H"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_12">
+          <text><![CDATA["Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_12">
+          <text><![CDATA["Eligible for immunotherapy trial (Stage IV Colorectal Cancer, Microsatellite Instability-High)."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_13">
+          <text><![CDATA[== "Heart Failure"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_13">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_13">
+          <text><![CDATA["NYHA Class IV"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_13">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_13">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_13">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_13">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_13">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_13">
+          <text><![CDATA["Not Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_13">
+          <text><![CDATA["NYHA Class IV (severe symptoms at rest) is excluded for safety; patient requires acute palliative care."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_14">
+          <text><![CDATA[== "Heart Failure"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_14">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_14">
+          <text><![CDATA[${stage == "NYHA Class II" || stage == "NYHA Class III"}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_14">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_14">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_14">
+          <text><![CDATA[${comorbidities != "Severe Renal Impairment"}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_14">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_14">
+          <text><![CDATA[== "LVEF < 40%"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_14">
+          <text><![CDATA["Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_14">
+          <text><![CDATA["Eligible for GDMT optimization trial (NYHA Class II/III with LVEF < 40% and stable renal function)."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_15">
+          <text><![CDATA[== "Multiple Sclerosis"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_15">
+          <text><![CDATA[${age >= 18 && age <= 55}]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_15">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_15">
+          <text><![CDATA[== true]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_15">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_15">
+          <text><![CDATA[== "None"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_15">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_15">
+          <text><![CDATA[== "Active MRI Lesions"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_15">
+          <text><![CDATA["Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_15">
+          <text><![CDATA["Eligible for active RRMS disease-modifying therapy trial (Age 18-55, active lesions)."]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_disease_16">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_age_16">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_stage_16">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_diagnoseConfirmation_16">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_activityLevel_16">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_comorbidities_16">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_medicationsPast6m_16">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_biomarkers_16">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_eligibility_16">
+          <text><![CDATA["Not Eligible"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_reason_16">
+          <text><![CDATA["Does not match any active clinical trial protocol screening rules."]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

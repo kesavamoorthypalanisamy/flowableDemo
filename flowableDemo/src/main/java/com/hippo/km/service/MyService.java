@@ -1,50 +1,42 @@
 package com.hippo.km.service;
 
-import java.util.Date;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import org.flowable.engine.RuntimeService;
-import org.flowable.engine.TaskService;
-import org.flowable.task.api.Task;
+import org.flowable.engine.runtime.ProcessInstance;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.hippo.km.entity.Person;
-import com.hippo.km.repository.PersonRepository;
-import lombok.RequiredArgsConstructor;
+import com.hippo.km.model.StartProcessRepresentation;
 
 @Service
 @Transactional
-@RequiredArgsConstructor
 public class MyService {
 
     private final RuntimeService runtimeService;
-
-    private final TaskService taskService;
-
-    private final PersonRepository personRepository;
     
 
+    public MyService(RuntimeService runtimeService) {
+        this.runtimeService = runtimeService;
+    }
+
+
     @Transactional
-    public void startProcess(String assignee) {
-        Person person = personRepository.findByUsername(assignee);
+    public void startProcess(StartProcessRepresentation processRepresentation) {
 
         Map<String, Object> variables = new HashMap<String, Object>();
-        variables.put("person", person);
-        runtimeService.startProcessInstanceByKey("loanApplication", variables);
+        variables.put("name", processRepresentation.name());
+        variables.put("disease", processRepresentation.disease());
+        variables.put("age", processRepresentation.age());
+        variables.put("stage", processRepresentation.stage());
+        variables.put("diagnoseConfirmation", processRepresentation.diagnoseConfirmation());
+        variables.put("activityLevel", processRepresentation.activityLevel());
+        variables.put("comorbidities", processRepresentation.comorbidities());
+        variables.put("medicationsPast6m", processRepresentation.medicationsPast6m());
+        variables.put("biomarkers", processRepresentation.biomarkers());
+
+        ProcessInstance process = runtimeService.startProcessInstanceByKey("patientPrescreening", variables);
+        
     }
 
-    @Transactional
-    public List<Task> getTasks(String assignee) {
-        Person person = personRepository.findByUsername(assignee);
-        return taskService.createTaskQuery().taskAssignee(person.getId().toString()).list();
-    }
-
-    public void createDemoUsers() {
-        if (personRepository.findAll().size() == 0) {
-            personRepository.save(new Person("jbarrez", "Joram", "Barrez", new Date()));
-            personRepository.save(new Person("trademakers", "Tijs", "Rademakers", new Date()));
-        }
-    }
 
 }
