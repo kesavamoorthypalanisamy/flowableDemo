@@ -71,6 +71,12 @@
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+
+		<!-- Groovy JSR-223 scripting engine, required for Flowable Groovy scriptTasks -->
+		<dependency>
+			<groupId>org.apache.groovy</groupId>
+			<artifactId>groovy-jsr223</artifactId>
+		</dependency>
 	</dependencies>
 
 	<build>

@@ -1,5 +1,5 @@
 <definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:flowable="http://flowable.org/dmn" xmlns:design="http://flowable.org/design" id="definition_evaluateEligibility" name="Evaluate eligibility" namespace="http://www.flowable.org/dmn">
-  <decision id="evaluateEligibility" name="Evaluate eligibility">
+  <decision id="evaluate-eligibility" name="Evaluate eligibility">
     <decisionTable id="decisionTable_evaluateEligibility" hitPolicy="FIRST">
       <input label="Disease">
         <inputExpression id="inputExpression_disease" typeRef="string">

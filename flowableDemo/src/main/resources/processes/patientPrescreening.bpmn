@@ -4,42 +4,49 @@
   <process id="patientPrescreening" name="Patient Prescreening  " isExecutable="true" flowable:candidateStarterGroups="flowableUser">
     <extensionElements>
       <design:stencilid><![CDATA[BPMNDiagram]]></design:stencilid>
-      <design:creationdate><![CDATA[2026-06-19T15:32:30.059Z]]></design:creationdate>
-      <design:modificationdate><![CDATA[2026-06-21T12:53:11.969Z]]></design:modificationdate>
+      <design:creationdate><![CDATA[2026-06-22T11:43:54.904Z]]></design:creationdate>
+      <design:modificationdate><![CDATA[2026-06-22T11:55:19.295Z]]></design:modificationdate>
     </extensionElements>
     <serviceTask id="BusinessRuleTask_1" name="Evaluate Eligibility" flowable:type="dmn">
       <extensionElements>
         <flowable:field name="decisionTableReferenceKey">
-          <flowable:string><![CDATA[evaluateEligibility]]></flowable:string>
+          <flowable:string><![CDATA[evaluate-eligibility]]></flowable:string>
         </flowable:field>
-        <design:stencilid><![CDATA[DecisionTask]]></design:stencilid>
+        <flowable:field name="decisionTaskThrowErrorOnNoHits">
+          <flowable:string><![CDATA[false]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="fallbackToDefaultTenant">
+          <flowable:string><![CDATA[true]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="sameDeployment">
+          <flowable:string><![CDATA[true]]></flowable:string>
+        </flowable:field>
+        <flowable:decisionReferenceType><![CDATA[decisionTable]]></flowable:decisionReferenceType>
+        <design:stencilid><![CDATA[DmnTask]]></design:stencilid>
         <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
       </extensionElements>
     </serviceTask>
-    <serviceTask id="ServiceTask_7" name="Create summary" flowable:type="external-worker" flowable:topic="eligible_create_summary">
+    <scriptTask id="ServiceTask_7" name="Create summary" scriptFormat="groovy" flowable:resultVariable="summary" flowable:autoStoreVariables="false">
       <extensionElements>
-        <design:stencilid><![CDATA[ExternalWorkerTask]]></design:stencilid>
+        <design:stencilid><![CDATA[ScriptTask]]></design:stencilid>
         <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
       </extensionElements>
-    </serviceTask>
-    <serviceTask id="ServiceTask_11" name="status update" flowable:type="external-worker" flowable:topic="not_eligible_status_update">
+      <script><![CDATA["Dear " + name + " Preliminary Eligible – Await Formal Screening, Thanks"]]></script>
+    </scriptTask>
+    <scriptTask id="ServiceTask_11" name="Notify User" scriptFormat="groovy" flowable:resultVariable="notification_message" flowable:autoStoreVariables="false">
       <extensionElements>
-        <design:stencilid><![CDATA[ExternalWorkerTask]]></design:stencilid>
+        <design:stencilid><![CDATA[ScriptTask]]></design:stencilid>
         <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
       </extensionElements>
-    </serviceTask>
-    <serviceTask id="ServiceTask_15" name="Send notification" flowable:type="external-worker" flowable:topic="not_eligible_notify_user">
+      <script><![CDATA["Thank you for your interest in this clinical trial. After reviewing your information, we are unable to confirm your eligibility at this time, as one or more of the screening criteria were not met. We truly appreciate the time you have taken and encourage you to consider future opportunities. Thank you."]]></script>
+    </scriptTask>
+    <scriptTask id="ServiceTask_21" name="Notify site" scriptFormat="groovy" flowable:autoStoreVariables="false">
       <extensionElements>
-        <design:stencilid><![CDATA[ExternalWorkerTask]]></design:stencilid>
+        <design:stencilid><![CDATA[ScriptTask]]></design:stencilid>
         <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
       </extensionElements>
-    </serviceTask>
-    <serviceTask id="ServiceTask_21" name="Notify site" flowable:type="external-worker" flowable:topic="eligible_notify_site">
-      <extensionElements>
-        <design:stencilid><![CDATA[ExternalWorkerTask]]></design:stencilid>
-        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
-      </extensionElements>
-    </serviceTask>
+      <script><![CDATA[println "Summary: " + summary]]></script>
+    </scriptTask>
     <userTask id="FormTask_5" name="Review Eligibility " flowable:assignee="${initiator}">
       <extensionElements>
         <design:stencilid><![CDATA[FormTask]]></design:stencilid>
@@ -66,7 +73,7 @@
       </extensionElements>
       <messageEventDefinition messageRef="initiate_trail_screening"></messageEventDefinition>
     </startEvent>
-    <startEvent id="StartNoneEvent_25" name="Pre-Screener Form" flowable:initiator="initiator">
+    <startEvent id="StartNoneEvent_25" name="Pre-Screener Form" flowable:initiator="initiator" flowable:formKey="testForm">
       <extensionElements>
         <design:stencilid><![CDATA[StartNoneEvent]]></design:stencilid>
         <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
@@ -92,12 +99,7 @@
         <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
       </extensionElements>
     </sequenceFlow>
-    <sequenceFlow id="SequenceFlow_16" sourceRef="ServiceTask_11" targetRef="ServiceTask_15">
-      <extensionElements>
-        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
-      </extensionElements>
-    </sequenceFlow>
-    <sequenceFlow id="SequenceFlow_18" sourceRef="ServiceTask_15" targetRef="EndNoneEvent_17">
+    <sequenceFlow id="SequenceFlow_31" sourceRef="ServiceTask_11" targetRef="EndNoneEvent_17">
       <extensionElements>
         <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
       </extensionElements>
@@ -133,16 +135,6 @@
       </extensionElements>
       <conditionExpression xsi:type="tFormalExpression"><![CDATA[${eligibility=='Not Eligible'}]]></conditionExpression>
     </sequenceFlow>
-    <sequenceFlow id="SequenceFlow_2" sourceRef="startnoneevent1" targetRef="BusinessRuleTask_1">
-      <extensionElements>
-        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
-      </extensionElements>
-    </sequenceFlow>
-    <sequenceFlow id="SequenceFlow_30" sourceRef="StartNoneEvent_25" targetRef="BusinessRuleTask_1">
-      <extensionElements>
-        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
-      </extensionElements>
-    </sequenceFlow>
     <sequenceFlow id="SequenceFlow_27" name="Not Eligible" sourceRef="Exclusive_Databased_Gateway_25" targetRef="ServiceTask_11">
       <extensionElements>
         <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
@@ -157,6 +149,16 @@
       </extensionElements>
       <conditionExpression xsi:type="tFormalExpression"><![CDATA[${eligibility=='Eligible'}]]></conditionExpression>
     </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_2" sourceRef="startnoneevent1" targetRef="BusinessRuleTask_1">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_30" sourceRef="StartNoneEvent_25" targetRef="BusinessRuleTask_1">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
   </process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_patientPrescreening">
     <bpmndi:BPMNPlane bpmnElement="patientPrescreening" id="BPMNPlane_patientPrescreening">
@@ -167,10 +169,7 @@
         <omgdc:Bounds height="80.0" width="100.0" x="840.0" y="44.50348600842051"></omgdc:Bounds>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape bpmnElement="ServiceTask_11" id="BPMNShape_ServiceTask_11">
-        <omgdc:Bounds height="80.0" width="100.0" x="840.0" y="397.5"></omgdc:Bounds>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape bpmnElement="ServiceTask_15" id="BPMNShape_ServiceTask_15">
-        <omgdc:Bounds height="80.0" width="100.0" x="1032.467704308776" y="563.6853785377524"></omgdc:Bounds>
+        <omgdc:Bounds height="80.0" width="100.0" x="840.0" y="392.7237746698803"></omgdc:Bounds>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape bpmnElement="ServiceTask_21" id="BPMNShape_ServiceTask_21">
         <omgdc:Bounds height="80.0" width="100.0" x="1032.467704308776" y="-90.8796123163236"></omgdc:Bounds>
@@ -181,106 +180,102 @@
       <bpmndi:BPMNShape bpmnElement="Exclusive_Databased_Gateway_3" id="BPMNShape_Exclusive_Databased_Gateway_3">
         <omgdc:Bounds height="40.0" width="40.0" x="687.0" y="256.0"></omgdc:Bounds>
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds height="18.0" width="109.0" x="654.6" y="297.0"></omgdc:Bounds>
+          <omgdc:Bounds height="18.0" width="109.0" x="654.0" y="297.0"></omgdc:Bounds>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape bpmnElement="Exclusive_Databased_Gateway_25" id="BPMNShape_Exclusive_Databased_Gateway_25">
         <omgdc:Bounds height="40.0" width="40.0" x="1034.8995442339053" y="256.0"></omgdc:Bounds>
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds height="18.0" width="109.0" x="1089.3806416227662" y="270.46268563406716"></omgdc:Bounds>
+          <omgdc:Bounds height="18.0" width="109.0" x="1089.0" y="270.0"></omgdc:Bounds>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape bpmnElement="startnoneevent1" id="BPMNShape_startnoneevent1">
         <omgdc:Bounds height="30.0" width="30.0" x="317.0" y="261.0"></omgdc:Bounds>
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds height="18.0" width="52.0" x="301.3654646259804" y="310.2610461614146"></omgdc:Bounds>
+          <omgdc:Bounds height="18.0" width="52.0" x="301.0" y="310.0"></omgdc:Bounds>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape bpmnElement="StartNoneEvent_25" id="BPMNShape_StartNoneEvent_25">
         <omgdc:Bounds height="30.0" width="30.0" x="317.0" y="129.14049856946045"></omgdc:Bounds>
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds height="18.0" width="104.0" x="280.0" y="163.14049856946045"></omgdc:Bounds>
+          <omgdc:Bounds height="18.0" width="104.0" x="280.0" y="163.0"></omgdc:Bounds>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape bpmnElement="EndNoneEvent_17" id="BPMNShape_EndNoneEvent_17">
-        <omgdc:Bounds height="28.0" width="28.0" x="1329.0388119419702" y="589.6853785377524"></omgdc:Bounds>
+        <omgdc:Bounds height="28.0" width="28.0" x="1281.276558640774" y="553.8636885618554"></omgdc:Bounds>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape bpmnElement="EndNoneEvent_25" id="BPMNShape_EndNoneEvent_25">
         <omgdc:Bounds height="28.0" width="28.0" x="1329.0388119419702" y="-64.8796123163236"></omgdc:Bounds>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge bpmnElement="SequenceFlow_26" id="BPMNEdge_SequenceFlow_26" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
         <omgdi:waypoint x="940.0" y="276.0"></omgdi:waypoint>
-        <omgdi:waypoint x="1034.8995442339053" y="276.0"></omgdi:waypoint>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_16" id="BPMNEdge_SequenceFlow_16" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
-        <omgdi:waypoint x="890.0" y="477.5"></omgdi:waypoint>
-        <omgdi:waypoint x="890.0" y="603.6853785377524"></omgdi:waypoint>
-        <omgdi:waypoint x="1032.467704308776" y="603.6853785377524"></omgdi:waypoint>
+        <omgdi:waypoint x="1034.0" y="276.0"></omgdi:waypoint>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="SequenceFlow_27" id="BPMNEdge_SequenceFlow_27" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
-        <omgdi:waypoint x="1054.8995442339053" y="296.0"></omgdi:waypoint>
-        <omgdi:waypoint x="1054.8995442339053" y="437.5"></omgdi:waypoint>
-        <omgdi:waypoint x="940.0" y="437.5"></omgdi:waypoint>
+        <omgdi:waypoint x="1054.7850425494728" y="295.88549831556753"></omgdi:waypoint>
+        <omgdi:waypoint x="1054.0" y="432.22377466988036"></omgdi:waypoint>
+        <omgdi:waypoint x="940.0" y="432.2237746698803"></omgdi:waypoint>
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds height="18.0" width="63.0" x="973.8995442339053" y="411.0"></omgdc:Bounds>
+          <omgdc:Bounds height="18.0" width="63.0" x="973.0" y="411.0"></omgdc:Bounds>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="SequenceFlow_28" id="BPMNEdge_SequenceFlow_28" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
-        <omgdi:waypoint x="1054.8995442339053" y="256.0"></omgdi:waypoint>
-        <omgdi:waypoint x="1054.8995442339053" y="84.50348600842052"></omgdi:waypoint>
-        <omgdi:waypoint x="940.0" y="84.50348600842051"></omgdi:waypoint>
+        <omgdi:waypoint x="1054.0" y="256.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1054.0" y="84.0"></omgdi:waypoint>
+        <omgdi:waypoint x="940.0" y="84.0"></omgdi:waypoint>
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds height="18.0" width="74.0" x="973.8995442339053" y="59.80000000000001"></omgdc:Bounds>
+          <omgdc:Bounds height="18.0" width="74.0" x="973.0" y="59.0"></omgdc:Bounds>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="SequenceFlow_29" id="BPMNEdge_SequenceFlow_29" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
-        <omgdi:waypoint x="890.0" y="44.50348600842051"></omgdi:waypoint>
-        <omgdi:waypoint x="890.0" y="-50.87961231632361"></omgdi:waypoint>
-        <omgdi:waypoint x="1032.467704308776" y="-50.87961231632361"></omgdi:waypoint>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_18" id="BPMNEdge_SequenceFlow_18" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
-        <omgdi:waypoint x="1132.467704308776" y="603.6853785377524"></omgdi:waypoint>
-        <omgdi:waypoint x="1329.0388119419702" y="603.6853785377524"></omgdi:waypoint>
+        <omgdi:waypoint x="890.0" y="44.0"></omgdi:waypoint>
+        <omgdi:waypoint x="890.0" y="-50.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1032.0" y="-50.0"></omgdi:waypoint>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="SequenceFlow_12" id="BPMNEdge_SequenceFlow_12" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
         <omgdi:waypoint x="707.0" y="296.0"></omgdi:waypoint>
-        <omgdi:waypoint x="707.0" y="437.5"></omgdi:waypoint>
-        <omgdi:waypoint x="840.0" y="437.5"></omgdi:waypoint>
+        <omgdi:waypoint x="707.0" y="432.22377466988036"></omgdi:waypoint>
+        <omgdi:waypoint x="840.0" y="432.2237746698803"></omgdi:waypoint>
         <bpmndi:BPMNLabel>
           <omgdc:Bounds height="18.0" width="63.0" x="741.0" y="413.0"></omgdc:Bounds>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="SequenceFlow_8" id="BPMNEdge_SequenceFlow_8" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
         <omgdi:waypoint x="707.0" y="256.0"></omgdi:waypoint>
-        <omgdi:waypoint x="707.0" y="84.50348600842052"></omgdi:waypoint>
-        <omgdi:waypoint x="840.0" y="84.50348600842051"></omgdi:waypoint>
+        <omgdi:waypoint x="707.0" y="84.0"></omgdi:waypoint>
+        <omgdi:waypoint x="840.0" y="84.0"></omgdi:waypoint>
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds height="18.0" width="74.0" x="734.1101568039825" y="55.81505011746219"></omgdc:Bounds>
+          <omgdc:Bounds height="18.0" width="74.0" x="734.0" y="55.0"></omgdc:Bounds>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="SequenceFlow_25" id="BPMNEdge_SequenceFlow_25" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
-        <omgdi:waypoint x="1132.467704308776" y="-50.8796123163236"></omgdi:waypoint>
-        <omgdi:waypoint x="1329.0388119419702" y="-50.8796123163236"></omgdi:waypoint>
+        <omgdi:waypoint x="1132.0" y="-50.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1329.0" y="-50.0"></omgdi:waypoint>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="SequenceFlow_6" id="BPMNEdge_SequenceFlow_6" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
         <omgdi:waypoint x="727.0" y="276.0"></omgdi:waypoint>
         <omgdi:waypoint x="840.0" y="276.0"></omgdi:waypoint>
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds height="18.0" width="78.0" x="734.0986637078056" y="255.287815448127"></omgdc:Bounds>
+          <omgdc:Bounds height="18.0" width="78.0" x="734.0" y="255.0"></omgdc:Bounds>
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_30" id="BPMNEdge_SequenceFlow_30" flowable:sourceDockerX="15.0" flowable:sourceDockerY="15.0" flowable:targetDockerX="63.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="347.0" y="144.0"></omgdi:waypoint>
+        <omgdi:waypoint x="520.0" y="144.0"></omgdi:waypoint>
+        <omgdi:waypoint x="520.0" y="236.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="SequenceFlow_4" id="BPMNEdge_SequenceFlow_4" flowable:sourceDockerX="63.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
-        <omgdi:waypoint x="583.947790767717" y="276.0"></omgdi:waypoint>
+        <omgdi:waypoint x="583.0" y="276.0"></omgdi:waypoint>
         <omgdi:waypoint x="687.0" y="276.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_31" id="BPMNEdge_SequenceFlow_31" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
+        <omgdi:waypoint x="890.0" y="472.7237746698803"></omgdi:waypoint>
+        <omgdi:waypoint x="890.0" y="568.349656414275"></omgdi:waypoint>
+        <omgdi:waypoint x="1281.2765687056792" y="567.8804759750368"></omgdi:waypoint>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="SequenceFlow_2" id="BPMNEdge_SequenceFlow_2" flowable:sourceDockerX="15.0" flowable:sourceDockerY="15.0" flowable:targetDockerX="63.0" flowable:targetDockerY="40.0">
         <omgdi:waypoint x="347.0" y="276.0"></omgdi:waypoint>
-        <omgdi:waypoint x="457.94779076771704" y="276.0"></omgdi:waypoint>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_30" id="BPMNEdge_SequenceFlow_30" flowable:sourceDockerX="15.0" flowable:sourceDockerY="15.0" flowable:targetDockerX="63.0" flowable:targetDockerY="40.0">
-        <omgdi:waypoint x="347.0" y="144.14049856946045"></omgdi:waypoint>
-        <omgdi:waypoint x="520.947790767717" y="144.14049856946045"></omgdi:waypoint>
-        <omgdi:waypoint x="520.947790767717" y="236.0"></omgdi:waypoint>
+        <omgdi:waypoint x="457.0" y="276.0"></omgdi:waypoint>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
